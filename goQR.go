@@ -51,6 +51,7 @@ func main() {
 	// find lowest usable QR version
 	switch *ec {
 	case 1:
+		utils.Debug("Error Correction: LOW", *debug)
 		switch {
 		case len(data) < 20:
 			version = 1
@@ -136,9 +137,186 @@ func main() {
 			utils.Er(fmt.Errorf("Input data too large"))
 		}
 	case 2:
+		utils.Debug("Error Correction: MEDIUM", *debug)
+		switch {
+		case len(data) < 17:
+			version = 1
+		case len(data) < 29:
+			version = 2
+		case len(data) < 45:
+			version = 3
+		case len(data) < 65:
+			version = 4
+		case len(data) < 87:
+			version = 5
+		case len(data) < 109:
+			version = 6
+		case len(data) < 125:
+			version = 7
+		case len(data) < 155:
+			version = 8
+		case len(data) < 183:
+			version = 9
+		case len(data) < 217:
+			version = 10
+		case len(data) < 255:
+			version = 11
+		case len(data) < 291:
+			version = 12
+		case len(data) < 335:
+			version = 13
+		case len(data) < 366:
+			version = 14
+		case len(data) < 416:
+			version = 15
+		case len(data) < 454:
+			version = 16
+		case len(data) < 508:
+			version = 17
+		case len(data) < 564:
+			version = 18
+		case len(data) < 628:
+			version = 19
+		case len(data) < 670:
+			version = 20
+		case len(data) < 715:
+			version = 21
+		case len(data) < 783:
+			version = 22
+		case len(data) < 861:
+			version = 23
+		case len(data) < 915:
+			version = 24
+		case len(data) < 1001:
+			version = 25
+		case len(data) < 1063:
+			version = 26
+		case len(data) < 1129:
+			version = 27
+		case len(data) < 1194:
+			version = 28
+		case len(data) < 1268:
+			version = 29
+		case len(data) < 1374:
+			version = 30
+		case len(data) < 1456:
+			version = 31
+		case len(data) < 1542:
+			version = 32
+		case len(data) < 1632:
+			version = 33
+		case len(data) < 1726:
+			version = 34
+		case len(data) < 1813:
+			version = 35
+		case len(data) < 1915:
+			version = 36
+		case len(data) < 1993:
+			version = 37
+		case len(data) < 2103:
+			version = 38
+		case len(data) < 2217:
+			version = 39
+		case len(data) < 2335:
+			version = 40
+		default:
+			utils.Er(fmt.Errorf("Input data too large"))
+		}
 	case 3:
+		utils.Debug("Error Correction: QUARTILE", *debug)
+		switch {
+		case len(data) < 14:
+			version = 1
+		case len(data) < 23:
+			version = 2
+		case len(data) < 35:
+			version = 3
+		case len(data) < 49:
+			version = 4
+		case len(data) < 63:
+			version = 5
+		case len(data) < 77:
+			version = 6
+		case len(data) < 89:
+			version = 7
+		case len(data) < 111:
+			version = 8
+		case len(data) < 14:
+			version = 9
+		case len(data) < 14:
+			version = 10
+		case len(data) < 14:
+			version = 11
+		case len(data) < 14:
+			version = 12
+		case len(data) < 14:
+			version = 13
+		case len(data) < 14:
+			version = 14
+		case len(data) < 14:
+			version = 15
+		case len(data) < 14:
+			version = 16
+		case len(data) < 14:
+			version = 17
+		case len(data) < 14:
+			version = 18
+		case len(data) < 14:
+			version = 19
+		case len(data) < 14:
+			version = 20
+		case len(data) < 14:
+			version = 21
+		case len(data) < 14:
+			version = 22
+		case len(data) < 14:
+			version = 23
+		case len(data) < 14:
+			version = 24
+		case len(data) < 14:
+			version = 25
+		case len(data) < 14:
+			version = 26
+		case len(data) < 14:
+			version = 27
+		case len(data) < 14:
+			version = 28
+		case len(data) < 14:
+			version = 29
+		case len(data) < 14:
+			version = 30
+		case len(data) < 14:
+			version = 31
+		case len(data) < 14:
+			version = 32
+		case len(data) < 14:
+			version = 33
+		case len(data) < 14:
+			version = 34
+		case len(data) < 14:
+			version = 35
+		case len(data) < 14:
+			version = 36
+		case len(data) < 14:
+			version = 37
+		case len(data) < 14:
+			version = 38
+		case len(data) < 14:
+			version = 39
+		case len(data) < 14:
+			version = 40
+		default:
+			utils.Er(fmt.Errorf("Input data too large"))
+		}
 	case 4:
+		utils.Debug("Error Correction: HIGH", *debug)
+		switch {
+
+		default:
+			utils.Er(fmt.Errorf("Input data too large"))
+		}
 	default:
+		utils.Er(fmt.Errorf("Invalid QR Version: %d", version))
 		return
 	}
 
