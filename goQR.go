@@ -1,0 +1,146 @@
+package main
+
+import (
+	"flag"
+	"fmt"
+	"os"
+
+	utils "github.com/epyon0/goUtils"
+)
+
+//https://www.nayuki.io/page/creating-a-qr-code-step-by-step
+
+var debug *bool
+var file *string
+var ec *int
+
+func main() {
+	var data []byte
+	var err error
+	var pipe bool
+	var version int
+
+	debug = flag.Bool("v", false, "Enable verbose output")
+	file = flag.String("f", "", "File to read if not using STDIN")
+	ec = flag.Int("e", 1, "Error correction: 1=LOW, 2=MEDIUM, 3=QUARTILE, 4=HIGH")
+	flag.Parse()
+
+	pipe, err = utils.IsPipe()
+	utils.Er(err)
+
+	utils.Debug(fmt.Sprintf("Input pipe detected: [%t]", pipe), *debug)
+	if pipe {
+		data, err = utils.ReadPipe()
+		utils.Er(err)
+		utils.Debug(fmt.Sprintf("%s", data), *debug)
+	} else {
+		utils.Debug(fmt.Sprintf("Reading from file: [%s]", *file), *debug)
+		data, err = os.ReadFile(*file)
+		utils.Er(err)
+		/*
+			fh, err := os.Open(file)
+			utils.Er(err)
+			defer fh.Close()
+
+			scanner := bufio.NewScanner(fh)
+		*/
+	}
+	utils.Debug(fmt.Sprintf("Data: [\n%s\n]", utils.WalkByteSlice(data)), *debug)
+	utils.Debug(fmt.Sprintf("Data Length: %d B", len(data)), *debug)
+
+	// find lowest usable QR version
+	switch *ec {
+	case 1:
+		switch {
+		case len(data) < 20:
+			version = 1
+		case len(data) < 35:
+			version = 2
+		case len(data) < 56:
+			version = 3
+		case len(data) < 81:
+			version = 4
+		case len(data) < 109:
+			version = 5
+		case len(data) < 137:
+			version = 6
+		case len(data) < 157:
+			version = 7
+		case len(data) < 195:
+			version = 8
+		case len(data) < 233:
+			version = 9
+		case len(data) < 275:
+			version = 10
+		case len(data) < 325:
+			version = 11
+		case len(data) < 371:
+			version = 12
+		case len(data) < 429:
+			version = 13
+		case len(data) < 462:
+			version = 14
+		case len(data) < 524:
+			version = 15
+		case len(data) < 590:
+			version = 16
+		case len(data) < 648:
+			version = 17
+		case len(data) < 722:
+			version = 18
+		case len(data) < 796:
+			version = 19
+		case len(data) < 862:
+			version = 20
+		case len(data) < 933:
+			version = 21
+		case len(data) < 1007:
+			version = 22
+		case len(data) < 1095:
+			version = 23
+		case len(data) < 1175:
+			version = 24
+		case len(data) < 1277:
+			version = 25
+		case len(data) < 1371:
+			version = 26
+		case len(data) < 1469:
+			version = 27
+		case len(data) < 1532:
+			version = 28
+		case len(data) < 1632:
+			version = 29
+		case len(data) < 1736:
+			version = 30
+		case len(data) < 1844:
+			version = 31
+		case len(data) < 1956:
+			version = 32
+		case len(data) < 2072:
+			version = 33
+		case len(data) < 2192:
+			version = 34
+		case len(data) < 2307:
+			version = 35
+		case len(data) < 2435:
+			version = 36
+		case len(data) < 2567:
+			version = 37
+		case len(data) < 2703:
+			version = 38
+		case len(data) < 2813:
+			version = 39
+		case len(data) < 2957:
+			version = 40
+		default:
+			utils.Er(fmt.Errorf("Input data too large"))
+		}
+	case 2:
+	case 3:
+	case 4:
+	default:
+		return
+	}
+
+	utils.Debug(fmt.Sprintf("QR Version: %d", version), *debug)
+}
